@@ -9,7 +9,7 @@ public class Main {
 		Scanner sc = new Scanner (System.in);
 		
 		String codigo = null;
-		String nombre = "Tornillos";
+		String nombre;
 		double precio;
 		String categoria;
 		
@@ -33,7 +33,7 @@ public class Main {
 		while (true) {
 			System.out.println("- Por favor ingrese el nombre del producto:");
 			nombre = sc.nextLine();
-			if (!nombre.isEmpty() || (!nombre.isBlank())) {
+			if (!nombre.isEmpty() || (nombre.matches("^[A-Za-z0-9]{3-30}$"))) {
 				System.out.println("---------------------------------------");
 				System.out.println(" --- Nombre ingresado correctamente ---"  );
 				System.out.println("---------------------------------------");
@@ -42,5 +42,35 @@ public class Main {
 			}
 		
 	}	
+		while (true) {
+			System.out.println("- Por favor ingrese el precio del producto:");
+			precio = sc.nextDouble();
+			sc.nextLine();
+			if (precio > 0) {
+				System.out.println("---------------------------------------");
+				System.out.println(" --- Precio ingresado correctamente ---"  );
+				System.out.println("---------------------------------------");
+				System.out.println("");
+				break;
+			}
+		
+	}	
+		while (true) {
+			System.out.println("- Por favor ingrese el la categoria a la que pertenece el producto (HOGAR, TECNO o ALIMENTOS):");
+			categoria = sc.nextLine();
+			if  (categoria.equalsIgnoreCase("hogar") || categoria.equalsIgnoreCase("tecno") || categoria.equalsIgnoreCase("alimentos")) {
+				System.out.println("--------------------------------------------------------");
+				System.out.println(" --- Categoria Ingresada correctamente correctamente ---"  );
+				System.out.println("--------------------------------------------------------");
+				System.out.println("");
+				break;
+			}
+		
+	}
+		System.out.println("");
+		System.out.println("-------------------------------------------");
+		System.out.println(" --- Información del Producto Ingresado ---");
+		System.out.println("-------------------------------------------");
+		System.out.println("- Producto: " + nombre + " Categoria: " + categoria + "--> Código: " + codigo + " Precio: $" + precio);
  }
 }
